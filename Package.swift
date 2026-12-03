@@ -62,6 +62,7 @@ let package = Package(
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
         .define("NOMINMAX", .when(platforms: [.windows])),
+        .define("WIN32_LEAN_AND_MEAN", .when(platforms: [.windows])),
       ]
     ),
   ],
@@ -74,7 +75,7 @@ func usd(_ name: String) -> Package.Dependency
   if let root = ProcessInfo.processInfo.environment["SWIFTUSD_PACKAGES"] {
     return .package(path: "\(root)/\(name)")
   }
-  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.5")
+  return .package(url: "https://github.com/wabiverse/\(name).git", exact: "26.11.6")
 }
 
 enum Arch
